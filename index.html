@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baloch Ice Cream | Digital Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0b3d24;--light:#146c43;--accent:#ffc107;--red:#d90429;--bg:#f3f5f7;--text:#1e242b;--muted:#64748b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);padding-bottom:100px}
+header{background:linear-gradient(135deg,#072918,#0f5132 60%,#198754);color:#fff;text-align:center;padding:32px 16px 40px;border-bottom:4px solid var(--accent)}
+.tag{display:inline-block;background:var(--accent);color:#000;padding:4px 14px;border-radius:20px;font-size:.72rem;font-weight:800}
+header h1{font-size:2rem;font-weight:800;margin:8px 0 4px}
+.subtitle{font-size:.85rem;opacity:.9;margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;font-size:.78rem}
+.search{max-width:720px;margin:-22px auto 10px;padding:0 15px;position:relative}
+.search input{width:100%;padding:14px 18px;border:none;border-radius:14px;font-size:.95rem;box-shadow:0 6px 20px rgba(0,0,0,.1);outline:none}
+.tabs{display:flex;overflow-x:auto;gap:8px;padding:12px 15px;background:rgba(255,255,255,.96);position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.05);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 16px;border:1px solid #e2e8f0;border-radius:25px;background:#fff;color:var(--text);font-weight:600;font-size:.85rem;white-space:nowrap;cursor:pointer}
+.tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.wrap{max-width:850px;margin:auto;padding:10px 15px}
+.cat{color:var(--primary);font-size:1.25rem;font-weight:700;margin:24px 0 12px;border-left:4px solid var(--red);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px}
+.card{background:#fff;padding:15px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #edf2f7;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.info{flex:1}
+.info b{display:block;font-size:.95rem;line-height:1.3}
+.info p{font-size:.8rem;color:var(--muted);margin:4px 0 6px;line-height:1.4}
+.price{display:inline-block;color:var(--red);font-weight:700;background:#fff0f3;padding:2px 8px;border-radius:6px}
+.btn{background:var(--light);color:#fff;border:none;padding:9px 15px;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.qty{display:flex;align-items:center;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:3px}
+.qty button{width:30px;height:30px;border:none;background:#fff;color:var(--primary);font-weight:800;font-size:1rem;border-radius:7px;cursor:pointer}
+.qty span{padding:0 10px;font-weight:700}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.pay{background:#fef3c7;border:1px solid #fde68a;color:#78350f;padding:16px;border-radius:14px;margin-top:28px;font-size:.86rem;line-height:2}
+.copy{background:#b45309;color:#fff;border:none;padding:3px 10px;border-radius:6px;font-size:.75rem;font-weight:600;cursor:pointer;margin-left:6px}
+.bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:750px;margin:auto;background:var(--primary);color:#fff;padding:12px 18px;border-radius:16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 8px 25px rgba(0,0,0,.3);z-index:20}
+.wa{background:#25d366;color:#052e16;border:none;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);justify-content:center;align-items:flex-end;z-index:30}
+.box{background:#fff;width:100%;max-width:500px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:22px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--primary)}
+.close{background:none;border:none;font-size:1.3rem;cursor:pointer;padding:4px 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:.9rem}
+.row small{color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:2px dashed #e2e8f0;font-weight:600}
+.total strong{color:var(--red);font-size:1.25rem}
+.inp{width:100%;padding:12px;margin-top:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:.92rem;background:#fff}
+.box .wa{width:100%;margin-top:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag">SINCE 1945 • NAME OF TASTE</span>
+  <h1>Baloch Ice Cream</h1>
+  <div class="subtitle">Ice Cream • Fast Food • Pizza • Karahi • BBQ • Chinese</div>
+  <div class="pills">
+    <span class="pill">🕒 Open 24 Hours</span>
+    <span class="pill">📞 0304-8326855</span>
+    <span class="pill">💳 JazzCash / Easypaisa: 0349-9810201</span>
+  </div>
+</header>
+
+<div class="search"><input id="q" placeholder="🔍 Search Zinger, Pizza, Karahi, Faluda..." oninput="draw()"></div>
+<div class="tabs" id="tabs"></div>
+
+<div class="wrap">
+  <div id="list"></div>
+  <div class="pay">
+    <strong>💳 Online Payment:</strong> JazzCash / Easypaisa <b>0349-9810201</b>
+    <button class="copy" onclick="copyNum()">Copy</button><br>
+    <strong>📲 Order Call / WhatsApp:</strong> +92 304 8326855
+  </div>
+</div>
+
+<div class="bar" id="bar">
+  <div><div style="font-size:.75rem;opacity:.85">Your Cart</div><strong id="sum"></strong></div>
+  <button class="wa" onclick="openCart()">View &amp; Order ➔</button>
+</div>
+
+<div class="modal" id="mod" onclick="if(event.target===this)closeCart()">
+  <div class="box">
+    <div class="head"><h3>🛒 Your Order</h3><button class="close" onclick="closeCart()">✕</button></div>
+    <div id="cList"></div>
+    <div class="total"><span>Grand Total:</span><strong id="tot"></strong></div>
+    <input id="uName" class="inp" placeholder="Your Name">
+    <input id="uAddr" class="inp" placeholder="Address / Table No.">
+    <select id="uPay" class="inp">
+      <option>Cash on Delivery</option>
+      <option>JazzCash / Easypaisa (03499810201)</option>
+    </select>
+    <button class="wa" onclick="sendWA()">📲 Send Order on WhatsApp</button>
+  </div>
+</div>
+
+<script>
+const data = {
+"Ice Cream":[
+["Single Scoop","Mango, Kulfa, Pista, Choc Chip, Vanilla, Crunch, Strawberry",150],
+["Double / Triple Scoop","Double Rs.280 | Triple Rs.380 | 4 Scoop Rs.480",280],
+["Mango / Khoya Kulfi","Traditional desi kulfi",100],
+["Baloch Kulfi Faluda","Signature speciality (Special Faluda Rs.460)",270],
+["Baloch Surprise","Special dessert bowl",530],
+["Cone / Oreo Cone","Waffle cone (Oreo Cone Rs.290)",220],
+["Chocoffee / Fudge Sundae","Lotus / Crunch Sundae Rs.430",500],
+["Oreo / KitKat / Nutella Shake","Cold Coffee / Milk Rose Rs.470",610]],
+"Burgers & Broast":[
+["Zinger Burger","Cheese Rs.530 | Jumbo Rs.900",480],
+["Chicken / Beef Burger","Cheese Rs.470 | Jumbo Rs.700",400],
+["Stab Jalapeno Burger","New Arrival spicy burger",650],
+["Chest / Leg Broast","Chest Rs.550 | Leg Rs.520",550],
+["Club / Zinger Sandwich","Cheese Rs.550 | Malai / Beef Rs.550",500]],
+"Pizza":[
+["Pizza Deal 1 (Small + Drink)","Tikka, Fajita or Tandoori + 345ml Drink",550],
+["Pizza Deal 2 (Medium + Drink)","Medium Pizza + 500ml Drink",1000],
+["Pizza Deal 3 (Large + Drink)","Large Pizza + 1 Ltr Drink",1300],
+["Pizza Deal 4 (Jumbo + Drink)","Jumbo Pizza + 1.5 Ltr Drink",1800],
+["Baloch Special / Kabab Crust (Med)","S:570 | L:1500-1700 | J:2000-2200",1100],
+["Creamy Pasta / Lazagne / Pizza Fries","Small Rs.400 | Large Rs.620",400]],
+"Rolls & Shawarma":[
+["Chicken Shawarma","Cheese Rs.300 | Zinger Shawarma Rs.400",250],
+["Beef / Boti / Chicken Roll","Mayo, Malai, Green, Shinwari",240],
+["Zinger Roll","Cheese Rs.450",400],
+["Tikka Jumbo Roll","Chest Rs.600 | Shinwari/Behari/Malai Rs.650",600]],
+"BBQ & Platters":[
+["Baloch Special BBQ Platter","Rice, Champ, Afghani Boti, Tikka, Kabab, Naan, Paratha & 1L Drink",3300],
+["Family Platter","Half Brown Karahi, 3 Tikka, 2 Boti Plates, 4 Paratha, Rice & 1.5L Drink",4100],
+["BBQ / Kebab Platter","BBQ Platter Rs.1550 | Kebab Platter Rs.2100",1550],
+["Tikka Platter","Regular Tikka, Rice, Fries & 300ml Drink",940],
+["Chicken Tikka (Leg / Chest)","Balochi, Masala, Green, Shinwari, Behari, Malai",450],
+["Seekh Kebab / Chicken Boti","Turkish, Reshmi, Afghani, Malai Boti",550]],
+"Karahi":[
+["Chicken Karahi (Half)","White, Charsi, Shinwari, Balochi (Full Rs.2000)",1100],
+["Chicken Boneless Karahi (Half)","Brown Rs.1300 | White/Shinwari Rs.1400 (Full Rs.2400)",1400],
+["Mutton Karahi / Handi (Half)","Brown/White Rs.2400 | Handi Rs.2750 (Full Rs.4600-5000)",2400]],
+"Chinese":[
+["Shashlik / Manchurian / Chilli Dry","Served with fried rice",650],
+["Singaporean Rice / Chow Mein","Chow Mein Rs.520 | Fried Rice Rs.430",700],
+["Chicken Corn / Hot & Sour Soup","Vegetable Soup Rs.200",240]]
+};
+const icons = {"All":"🍽️","Ice Cream":"🍨","Burgers & Broast":"🍔","Pizza":"🍕","Rolls & Shawarma":"🌯","BBQ & Platters":"🍖","Karahi":"🍲","Chinese":"🥡"};
+const items = Object.entries(data).flatMap(([c,a]) => a.map(([n,d,p]) => ({c,n,d,p})));
+const $ = id => document.getElementById(id);
+let cur = "All", cart = {};
+
+function tabs(){
+  $("tabs").innerHTML = ["All",...Object.keys(data)].map(c =>
+    `<button class="tab ${c===cur?'active':''}" onclick="pick('${c}')">${icons[c]} ${c}</button>`).join("");
+}
+function pick(c){ cur = c; tabs(); draw(); }
+
+function qtyBox(i){
+  return `<div class="qty"><button onclick="change(${i},-1)">−</button><span>${cart[i]}</span><button onclick="change(${i},1)">+</button></div>`;
+}
+function draw(){
+  const s = $("q").value.trim().toLowerCase();
+  let html = "";
+  Object.keys(data).forEach(c => {
+    if(cur !== "All" && cur !== c) return;
+    let cards = "";
+    items.forEach((x,i) => {
+      if(x.c !== c || !(x.n+" "+x.d).toLowerCase().includes(s)) return;
+      cards += `<div class="card"><div class="info"><b>${x.n}</b><p>${x.d}</p><span class="price">Rs. ${x.p}</span></div>
+        ${cart[i] ? qtyBox(i) : `<button class="btn" onclick="change(${i},1)">+ Add</button>`}</div>`;
+    });
+    if(cards) html += `<div class="cat">${icons[c]} ${c}</div><div class="grid">${cards}</div>`;
+  });
+  $("list").innerHTML = html || `<div class="empty">😕 No item found</div>`;
+}
+
+function change(i,d){
+  cart[i] = (cart[i]||0) + d;
+  if(cart[i] <= 0) delete cart[i];
+  update(); draw();
+}
+function update(){
+  let count = 0, total = 0, rows = "";
+  for(const i in cart){
+    count += cart[i];
+    total += items[i].p * cart[i];
+    rows += `<div class="row"><div><b>${items[i].n}</b><br><small>Rs. ${items[i].p} each</small></div>${qtyBox(i)}</div>`;
+  }
+  $("bar").style.display = count ? "flex" : "none";
+  $("sum").textContent = `${count} Item${count>1?'s':''} • Rs. ${total}`;
+  $("tot").textContent = `Rs. ${total}`;
+  $("cList").innerHTML = rows;
+  if(!count) closeCart();
+}
+function openCart(){ $("mod").style.display = "flex"; }
+function closeCart(){ $("mod").style.display = "none"; }
+
+function copyNum(){
+  const num = "03499810201";
+  const manual = () => prompt("Number copy karein:", num);
+  if(navigator.clipboard) navigator.clipboard.writeText(num).then(() => alert("Number copy ho gaya: 0349-9810201"), manual);
+  else manual();
+}
+function sendWA(){
+  let total = 0;
+  let m = `*New Order - Baloch Ice Cream*\nName: ${$("uName").value || 'Customer'}\nAddress: ${$("uAddr").value || 'Pickup'}\nPayment: ${$("uPay").value}\n\n`;
+  for(const i in cart){
+    const s = items[i].p * cart[i];
+    total += s;
+    m += `• ${items[i].n} x${cart[i]} = Rs.${s}\n`;
+  }
+  m += `\n*Total: Rs. ${total}*`;
+  window.open("https://wa.me/923048326855?text=" + encodeURIComponent(m), "_blank");
+}
+
+tabs(); draw();
+</script>
+</body>
+</html>
