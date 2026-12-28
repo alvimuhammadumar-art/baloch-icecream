@@ -2,87 +2,243 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffd9c7">
 <title>Baloch Ice Cream | Digital Menu</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Theme pehle set hota hai taake flash na ho. Subah 6 se sham 6 = day */
+(function(){var t;try{t=localStorage.getItem("bic-theme")}catch(e){}
+if(!t){var h=new Date().getHours();t=(h>=6&&h<18)?"day":"night"}
+document.documentElement.dataset.theme=t})();
+</script>
 <style>
-:root{--primary:#0b3d24;--light:#146c43;--accent:#ffc107;--red:#d90429;--bg:#f3f5f7;--text:#1e242b;--muted:#64748b}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);padding-bottom:100px}
-header{background:linear-gradient(135deg,#072918,#0f5132 60%,#198754);color:#fff;text-align:center;padding:32px 16px 40px;border-bottom:4px solid var(--accent)}
-.tag{display:inline-block;background:var(--accent);color:#000;padding:4px 14px;border-radius:20px;font-size:.72rem;font-weight:800}
-header h1{font-size:2rem;font-weight:800;margin:8px 0 4px}
-.subtitle{font-size:.85rem;opacity:.9;margin-bottom:14px}
+:root{
+  --bg:#fff7f0;--card:#ffffff;--text:#23140f;--muted:#7d675f;--line:#23140f14;
+  --brand:#0b6b43;--brand-ink:#fff;--pink:#ff4f87;--mango:#ffb020;--price:#d9043d;
+  --glass:#fff7f0d9;--shadow:0 10px 30px -12px #8a3b2040;
+  --sky1:#ffd9c7;--sky2:#ffe9b8;--sky3:#fff7f0;
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
+}
+[data-theme=night]{
+  --bg:#0e0b1a;--card:#1a1530;--text:#f6f1ff;--muted:#a79fc4;--line:#ffffff14;
+  --brand:#5cf2b0;--brand-ink:#06231a;--pink:#ff6fa5;--mango:#ffd25e;--price:#ff8fab;
+  --glass:#0e0b1ad9;--shadow:0 12px 34px -14px #000;
+  --sky1:#0a0820;--sky2:#2a1a55;--sky3:#0e0b1a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding-bottom:110px;overflow-x:clip;transition:background .5s,color .5s}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+.progress{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--pink),var(--mango),var(--brand));z-index:40}
+
+/* day / night switch */
+.switch{position:fixed;top:14px;right:14px;z-index:25;width:74px;height:38px;border-radius:30px;border:2px solid #ffffffb0;background:linear-gradient(120deg,#6ec6ff,#bfe8ff);box-shadow:var(--shadow);overflow:hidden;transition:background .5s,opacity .3s,transform .3s}
+.switch i{position:absolute;top:3px;left:4px;width:28px;height:28px;border-radius:50%;background:#ffd23f;box-shadow:0 0 14px #ffd23f;transition:transform .55s cubic-bezier(.6,-.4,.3,1.5),background .4s,box-shadow .4s}
+.switch i::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;top:-1px;left:-3px;background:#2b2460;transform:scale(0);transition:transform .45s}
+.switch::after{content:"✦ ·  ✦";position:absolute;left:9px;top:9px;font-size:.7rem;color:#fff;opacity:0;transition:opacity .4s}
+[data-theme=night] .switch{background:linear-gradient(120deg,#17123a,#2b2460);border-color:#ffffff30}
+[data-theme=night] .switch i{transform:translateX(36px);background:#f4f0ff;box-shadow:0 0 14px #c9bfff}
+[data-theme=night] .switch i::after{transform:scale(1)}
+[data-theme=night] .switch::after{opacity:1}
+.switch.tuck{opacity:0;pointer-events:none;transform:translateY(-60px)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:92vh;min-height:92svh;display:flex;align-items:center;justify-content:center;padding:72px 18px 90px;background:linear-gradient(var(--sky1),var(--sky2) 55%,var(--sky3))}
+.hero-in{position:relative;z-index:2;max-width:980px;width:100%;display:grid;gap:14px;text-align:center;justify-items:center}
+.orb{position:absolute;top:70px;left:8%;width:90px;height:90px;border-radius:50%;background:#ffc83d;box-shadow:0 0 0 18px #ffc83d33,0 0 0 40px #ffc83d1a;transition:background .6s,box-shadow .6s}
+[data-theme=night] .orb{background:#f1ecff;box-shadow:inset -20px -12px 0 #cfc6f0,0 0 50px #a999ff99}
+.cloud{position:absolute;width:120px;height:34px;border-radius:40px;background:#fff;opacity:.85;animation:drift 38s linear infinite;left:-160px}
+.cloud::before{content:"";position:absolute;width:54px;height:54px;border-radius:50%;background:inherit;left:28px;top:-24px}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.stars b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2.4s ease-in-out infinite}
+[data-theme=night] .stars{opacity:1}
+[data-theme=night] .cloud{opacity:.07}
+.tag{display:inline-block;background:var(--text);color:var(--bg);padding:7px 16px;border-radius:30px;font-size:.7rem;font-weight:800;letter-spacing:.06em;transform:rotate(-2.5deg)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(3.1rem,13vw,6.6rem);line-height:.92;letter-spacing:-.035em}
+h1 span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span:last-child{animation-delay:.12s;background:linear-gradient(90deg,var(--pink),#ff8a3d,var(--pink));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s .12s cubic-bezier(.2,.8,.2,1) both,shine 5s linear infinite;padding-bottom:.08em}
+.subtitle{font-weight:600;color:var(--muted);font-size:.92rem}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;font-size:.78rem}
-.search{max-width:720px;margin:-22px auto 10px;padding:0 15px;position:relative}
-.search input{width:100%;padding:14px 18px;border:none;border-radius:14px;font-size:.95rem;box-shadow:0 6px 20px rgba(0,0,0,.1);outline:none}
-.tabs{display:flex;overflow-x:auto;gap:8px;padding:12px 15px;background:rgba(255,255,255,.96);position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.05);scrollbar-width:none}
+.pill{background:var(--glass);border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-size:.76rem;font-weight:700;text-decoration:none;color:inherit;backdrop-filter:blur(8px)}
+.cta{display:inline-block;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:800;padding:15px 30px;border-radius:40px;box-shadow:var(--shadow);transition:transform .2s}
+.cta:hover{transform:translateY(-3px) rotate(-1deg)}
+.cone{width:min(230px,56vw);height:auto;overflow:visible;filter:drop-shadow(0 18px 18px #0003)}
+.cone g{will-change:transform}
+.float{animation:bob 4.5s ease-in-out infinite}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:56px;fill:var(--bg);z-index:1;transition:fill .5s}
+
+/* scroll wali chalti lines */
+.silk{overflow:hidden;padding:18px 0 26px}
+.ribbon{display:flex;gap:26px;white-space:nowrap;width:max-content;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,6vw,2.8rem);padding:10px 0;will-change:transform}
+.ribbon.a{background:var(--pink);color:#fff;transform:rotate(-2deg)}
+.ribbon.b{background:var(--mango);color:#23140f;margin-top:-6px}
+.rot{transform:rotate(-2deg);margin:0 -40px}
+.rot.two{transform:rotate(1.5deg);margin-top:-8px}
+.rot .ribbon{transform:none}
+
+/* search + tabs */
+.tools{position:sticky;top:0;z-index:15;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 0 10px}
+.tools-in{max-width:980px;margin:auto}
+.search{padding:0 15px}
+.search input{width:100%;padding:14px 20px;border:2px solid var(--line);border-radius:30px;background:var(--card);font-size:1rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--pink);box-shadow:0 0 0 5px #ff4f8725}
+.tabs{display:flex;overflow-x:auto;gap:8px;padding:10px 15px 2px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{padding:8px 16px;border:1px solid #e2e8f0;border-radius:25px;background:#fff;color:var(--text);font-weight:600;font-size:.85rem;white-space:nowrap;cursor:pointer}
-.tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
-.wrap{max-width:850px;margin:auto;padding:10px 15px}
-.cat{color:var(--primary);font-size:1.25rem;font-weight:700;margin:24px 0 12px;border-left:4px solid var(--red);padding-left:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px}
-.card{background:#fff;padding:15px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #edf2f7;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.info{flex:1}
-.info b{display:block;font-size:.95rem;line-height:1.3}
-.info p{font-size:.8rem;color:var(--muted);margin:4px 0 6px;line-height:1.4}
-.price{display:inline-block;color:var(--red);font-weight:700;background:#fff0f3;padding:2px 8px;border-radius:6px}
-.btn{background:var(--light);color:#fff;border:none;padding:9px 15px;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap}
-.qty{display:flex;align-items:center;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:3px}
-.qty button{width:30px;height:30px;border:none;background:#fff;color:var(--primary);font-weight:800;font-size:1rem;border-radius:7px;cursor:pointer}
-.qty span{padding:0 10px;font-weight:700}
-.empty{text-align:center;padding:40px 20px;color:var(--muted)}
-.pay{background:#fef3c7;border:1px solid #fde68a;color:#78350f;padding:16px;border-radius:14px;margin-top:28px;font-size:.86rem;line-height:2}
-.copy{background:#b45309;color:#fff;border:none;padding:3px 10px;border-radius:6px;font-size:.75rem;font-weight:600;cursor:pointer;margin-left:6px}
-.bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:750px;margin:auto;background:var(--primary);color:#fff;padding:12px 18px;border-radius:16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 8px 25px rgba(0,0,0,.3);z-index:20}
-.wa{background:#25d366;color:#052e16;border:none;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);justify-content:center;align-items:flex-end;z-index:30}
-.box{background:#fff;width:100%;max-width:500px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:22px}
-.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--primary)}
-.close{background:none;border:none;font-size:1.3rem;cursor:pointer;padding:4px 8px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:.9rem}
+.tab{padding:9px 16px;border:1px solid var(--line);border-radius:30px;background:var(--card);font-weight:700;font-size:.83rem;white-space:nowrap;transition:transform .15s,background .25s,color .25s}
+.tab:active{transform:scale(.93)}
+.tab.active{background:var(--text);border-color:var(--text);color:var(--bg)}
+
+/* menu */
+.wrap{max-width:980px;margin:auto;padding:8px 15px;min-height:60vh}
+.cat{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,7vw,2.6rem);letter-spacing:-.02em;margin:38px 0 16px;display:flex;align-items:center;gap:12px}
+.cat small{font:800 .72rem 'Plus Jakarta Sans',sans-serif;background:var(--mango);color:#23140f;padding:4px 10px;border-radius:20px;transform:rotate(4deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;display:grid;grid-template-columns:66px 1fr;gap:4px 14px;box-shadow:var(--shadow);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s,background .5s}
+.card.wait{opacity:0;transform:translateY(34px) scale(.95)}
+.card:hover{border-color:var(--pink)}
+.card.picked{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand),var(--shadow)}
+.art{grid-row:span 2;width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:2rem;background:var(--tint);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.card:hover .art{transform:rotate(-9deg) scale(1.08)}
+.info b{display:block;font-size:.95rem;line-height:1.3;font-weight:800}
+.info p{font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.foot{grid-column:2;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;align-self:end}
+.price{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--price);white-space:nowrap}
+.btn{background:var(--brand);color:var(--brand-ink);border:none;padding:10px 18px;border-radius:30px;font-weight:800;font-size:.82rem;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.9)}
+.qty{display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:30px;padding:3px}
+.qty button{width:32px;height:32px;border:none;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:1.05rem}
+.qty span{min-width:30px;text-align:center;font-weight:800}
+.empty{text-align:center;padding:60px 20px;color:var(--muted);font-weight:700}
+
+.pay{margin-top:44px;border-radius:28px;padding:24px;background:linear-gradient(135deg,#ff4f87,#ff8a3d);color:#fff;font-size:.9rem;line-height:2.1;box-shadow:var(--shadow)}
+.pay h3{font-family:var(--display);font-size:1.6rem;line-height:1.2;margin-bottom:6px}
+.copy{background:#fff;color:#b3123f;border:none;padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:800;margin-left:8px}
+
+/* cart */
+.bar{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:640px;margin:auto;background:var(--text);color:var(--bg);padding:10px 10px 10px 22px;border-radius:40px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 14px 34px -8px #0007;z-index:20;transform:translateY(160%);visibility:hidden;transition:transform .45s cubic-bezier(.3,1.4,.5,1),visibility .45s}
+.bar.show{transform:none;visibility:visible}
+.bar.bump{animation:bump .35s}
+.bar small{display:block;font-size:.7rem;opacity:.7;font-weight:600}
+.wa{background:#25d366;color:#052e16;border:none;padding:13px 20px;border-radius:30px;font-weight:800}
+.modal{position:fixed;inset:0;background:#0b061499;backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-end;z-index:30;opacity:0;visibility:hidden;transition:.3s}
+.modal.open{opacity:1;visibility:visible}
+.box{background:var(--card);width:100%;max-width:520px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:32px 32px 0 0;padding:14px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.modal.open .box{transform:none}
+.grab{width:46px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 12px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.head h3{font-family:var(--display);font-size:1.6rem}
+.close{background:var(--bg);border:none;width:38px;height:38px;border-radius:50%;font-size:1rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .row small{color:var(--muted)}
-.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:2px dashed #e2e8f0;font-weight:600}
-.total strong{color:var(--red);font-size:1.25rem}
-.inp{width:100%;padding:12px;margin-top:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:.92rem;background:#fff}
-.box .wa{width:100%;margin-top:14px}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:800}
+.total strong{font-family:var(--display);color:var(--price);font-size:1.7rem}
+.inp{width:100%;padding:14px 16px;margin-top:10px;border:2px solid var(--line);border-radius:18px;font-size:1rem;background:var(--bg);outline:none}
+.inp:focus{border-color:var(--pink)}
+.box .wa{width:100%;margin-top:14px;padding:16px}
+.toast{position:fixed;top:64px;left:50%;transform:translate(-50%,-20px);background:var(--text);color:var(--bg);padding:11px 18px;border-radius:30px;font-size:.82rem;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s;z-index:45}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.drop{position:fixed;z-index:35;font-size:1.6rem;pointer-events:none}
+
+@media(min-width:800px){
+  .hero-in{grid-template-columns:1.2fr .8fr;text-align:left;justify-items:start;align-items:center;column-gap:30px}
+  .hero-in .cone{grid-column:2;grid-row:1;width:310px;justify-self:center}
+  .hero-text{grid-column:1;grid-row:1}
+  .pills{justify-content:flex-start}
+}
+.hero-text{display:grid;gap:16px;justify-items:inherit}
+
+/* day/night circle reveal */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+@keyframes rise{from{opacity:0;transform:translateY(50px) rotate(3deg)}}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes bob{50%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes drift{to{transform:translateX(calc(100vw + 320px))}}
+@keyframes twinkle{50%{opacity:.15}}
+@keyframes bump{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .cloud{display:none}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <span class="tag">SINCE 1945 • NAME OF TASTE</span>
-  <h1>Baloch Ice Cream</h1>
-  <div class="subtitle">Ice Cream • Fast Food • Pizza • Karahi • BBQ • Chinese</div>
-  <div class="pills">
-    <span class="pill">🕒 Open 24 Hours</span>
-    <span class="pill">📞 0304-8326855</span>
-    <span class="pill">💳 JazzCash / Easypaisa: 0349-9810201</span>
+<div class="progress" id="progress"></div>
+<button class="switch" id="switch" onclick="toggleTheme(event)" aria-label="Day / Night mode"><i></i></button>
+
+<header class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="orb" id="orb"></div>
+  <div class="cloud" style="top:17%"></div>
+  <div class="cloud" style="top:44%;animation-delay:-17s;scale:.7"></div>
+  <div class="cloud" style="top:70%;animation-delay:-29s;scale:.5"></div>
+
+  <div class="hero-in">
+    <svg class="cone" viewBox="0 0 220 300" aria-hidden="true">
+      <g class="float">
+        <path d="M62 170 L158 170 L110 292 Z" fill="#e59a3c"/>
+        <path d="M74 200 L128 246 M90 176 L142 220 M146 200 L92 246 M130 176 L78 220 M122 176 L150 196 M98 176 L70 196" stroke="#b96f1f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="56" y="162" width="108" height="18" rx="9" fill="#f4b255"/>
+        <g id="s1"><circle cx="110" cy="138" r="52" fill="#ffb020"/><path d="M60 146q4 30 16 28t6-18q10 26 22 14t4-14q14 22 28 10t8-14q8 18 16-6z" fill="#ffb020"/></g>
+        <g id="s2"><circle cx="110" cy="96" r="46" fill="#ff6fa0"/><path d="M66 104q6 28 17 22t6-14q12 22 24 10t6-10q14 20 26 6t10-16z" fill="#ff6fa0"/><circle cx="92" cy="80" r="9" fill="#ffffff55"/></g>
+        <g id="s3"><circle cx="110" cy="58" r="38" fill="#a8e6b0"/><path d="M74 64q6 24 15 18t6-12q10 18 20 6t8-8q12 14 23-4z" fill="#a8e6b0"/><circle cx="96" cy="45" r="7" fill="#ffffff70"/>
+          <circle cx="112" cy="14" r="13" fill="#e8163f"/><path d="M113 3q4-16 20-18" stroke="#2f7d32" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      </g>
+    </svg>
+    <div class="hero-text">
+      <span class="tag">SINCE 1945 • NAME OF TASTE</span>
+      <h1><span>Baloch</span><span>Ice Cream</span></h1>
+      <div class="subtitle">Ice Cream • Fast Food • Pizza • Karahi • BBQ • Chinese</div>
+      <div class="pills">
+        <span class="pill">🕒 Open 24 Hours</span>
+        <a class="pill" href="tel:+923048326855">📞 0304-8326855</a>
+        <span class="pill">💳 JazzCash / Easypaisa: 0349-9810201</span>
+      </div>
+      <div><a class="cta" href="#menu">Menu dekho ↓</a></div>
+    </div>
   </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C120 90 240 0 360 28S600 90 720 48 960 0 1080 36s240 50 360 4V80H0Z"/></svg>
 </header>
 
-<div class="search"><input id="q" placeholder="🔍 Search Zinger, Pizza, Karahi, Faluda..." oninput="draw()"></div>
-<div class="tabs" id="tabs"></div>
-
-<div class="wrap">
-  <div id="list"></div>
-  <div class="pay">
-    <strong>💳 Online Payment:</strong> JazzCash / Easypaisa <b>0349-9810201</b>
-    <button class="copy" onclick="copyNum()">Copy</button><br>
-    <strong>📲 Order Call / WhatsApp:</strong> +92 304 8326855
-  </div>
+<div class="silk" aria-hidden="true">
+  <div class="rot"><div class="ribbon a" id="r1"></div></div>
+  <div class="rot two"><div class="ribbon b" id="r2"></div></div>
 </div>
 
+<main id="menu">
+  <div class="tools" id="tools">
+    <div class="tools-in">
+      <div class="search"><input id="q" type="search" placeholder="🔍 Search Zinger, Pizza, Karahi, Faluda..." aria-label="Search menu" oninput="draw()"></div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="list"></div>
+    <div class="pay">
+      <h3>Order karna hai? 🍦</h3>
+      <strong>💳 Online Payment:</strong> JazzCash / Easypaisa <b>0349-9810201</b>
+      <button class="copy" onclick="copyNum()">Copy</button><br>
+      <strong>📲 Order Call / WhatsApp:</strong> +92 304 8326855
+    </div>
+  </div>
+</main>
+
 <div class="bar" id="bar">
-  <div><div style="font-size:.75rem;opacity:.85">Your Cart</div><strong id="sum"></strong></div>
+  <div><small>Your Cart</small><strong id="sum"></strong></div>
   <button class="wa" onclick="openCart()">View &amp; Order ➔</button>
 </div>
 
 <div class="modal" id="mod" onclick="if(event.target===this)closeCart()">
-  <div class="box">
-    <div class="head"><h3>🛒 Your Order</h3><button class="close" onclick="closeCart()">✕</button></div>
+  <div class="box" role="dialog" aria-modal="true" aria-label="Your Order">
+    <div class="grab"></div>
+    <div class="head"><h3>🛒 Your Order</h3><button class="close" onclick="closeCart()" aria-label="Close">✕</button></div>
     <div id="cList"></div>
     <div class="total"><span>Grand Total:</span><strong id="tot"></strong></div>
     <input id="uName" class="inp" placeholder="Your Name">
@@ -94,6 +250,7 @@ header h1{font-size:2rem;font-weight:800;margin:8px 0 4px}
     <button class="wa" onclick="sendWA()">📲 Send Order on WhatsApp</button>
   </div>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const data = {
@@ -141,39 +298,87 @@ const data = {
 ["Chicken Corn / Hot & Sour Soup","Vegetable Soup Rs.200",240]]
 };
 const icons = {"All":"🍽️","Ice Cream":"🍨","Burgers & Broast":"🍔","Pizza":"🍕","Rolls & Shawarma":"🌯","BBQ & Platters":"🍖","Karahi":"🍲","Chinese":"🥡"};
+
+const tints = {"Ice Cream":"#ff6fa033","Burgers & Broast":"#ffb02038","Pizza":"#ff5a3c30","Rolls & Shawarma":"#c98a3c33","BBQ & Platters":"#d9043d26","Karahi":"#12a36a2e","Chinese":"#7c5cff2e"};
 const items = Object.entries(data).flatMap(([c,a]) => a.map(([n,d,p]) => ({c,n,d,p})));
 const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cur = "All", cart = {};
 
+/* ---- menu ---- */
 function tabs(){
   $("tabs").innerHTML = ["All",...Object.keys(data)].map(c =>
     `<button class="tab ${c===cur?'active':''}" onclick="pick('${c}')">${icons[c]} ${c}</button>`).join("");
 }
-function pick(c){ cur = c; tabs(); draw(); }
+function pick(c){
+  const left = $("tabs").scrollLeft;
+  cur = c; tabs(); draw();
+  const bar = $("tabs"), a = bar.querySelector(".active");
+  bar.scrollLeft = left;
+  bar.scrollTo({left:a.offsetLeft - bar.offsetLeft - (bar.clientWidth - a.offsetWidth)/2, behavior:"smooth"});
+  if($("tools").getBoundingClientRect().top <= 1) $("menu").scrollIntoView();
+}
 
+const seen = "IntersectionObserver" in window && !calm ? new IntersectionObserver(list => {
+  list.filter(e => e.isIntersecting).forEach((e,k) => {
+    const el = e.target;
+    el.style.transitionDelay = k*70 + "ms";
+    el.classList.remove("wait");
+    setTimeout(() => el.style.transitionDelay = "", 700 + k*70);
+    seen.unobserve(el);
+  });
+},{rootMargin:"0px 0px -30px"}) : null;
+
+function action(i){
+  return cart[i] ? qtyBox(i) : `<button class="btn" onclick="change(${i},1,this)">+ Add</button>`;
+}
 function qtyBox(i){
-  return `<div class="qty"><button onclick="change(${i},-1)">−</button><span>${cart[i]}</span><button onclick="change(${i},1)">+</button></div>`;
+  return `<div class="qty"><button onclick="change(${i},-1)" aria-label="Kam karo">−</button><span>${cart[i]}</span><button onclick="change(${i},1,this)" aria-label="Aur add karo">+</button></div>`;
 }
 function draw(){
   const s = $("q").value.trim().toLowerCase();
   let html = "";
   Object.keys(data).forEach(c => {
     if(cur !== "All" && cur !== c) return;
-    let cards = "";
+    let cards = "", n = 0;
     items.forEach((x,i) => {
       if(x.c !== c || !(x.n+" "+x.d).toLowerCase().includes(s)) return;
-      cards += `<div class="card"><div class="info"><b>${x.n}</b><p>${x.d}</p><span class="price">Rs. ${x.p}</span></div>
-        ${cart[i] ? qtyBox(i) : `<button class="btn" onclick="change(${i},1)">+ Add</button>`}</div>`;
+      n++;
+      cards += `<div class="card ${seen?'wait':''} ${cart[i]?'picked':''}" data-i="${i}">
+        <div class="art" style="--tint:${tints[c]}">${icons[c]}</div>
+        <div class="info"><b>${x.n}</b><p>${x.d}</p></div>
+        <div class="foot"><span class="price">Rs. ${x.p}</span><div class="act">${action(i)}</div></div></div>`;
     });
-    if(cards) html += `<div class="cat">${icons[c]} ${c}</div><div class="grid">${cards}</div>`;
+    if(cards) html += `<h2 class="cat">${icons[c]} ${c} <small>${n}</small></h2><div class="grid">${cards}</div>`;
   });
   $("list").innerHTML = html || `<div class="empty">😕 No item found</div>`;
+  if(seen){ seen.disconnect(); document.querySelectorAll(".card.wait").forEach(el => seen.observe(el)); }
 }
 
-function change(i,d){
+/* ---- cart ---- */
+function change(i,d,from){
+  if(d > 0 && from) fly(from, icons[items[i].c]);
   cart[i] = (cart[i]||0) + d;
   if(cart[i] <= 0) delete cart[i];
-  update(); draw();
+  update();
+  /* sirf usi card ko update karo, poora menu dobara nahi banta */
+  const card = document.querySelector(`.card[data-i="${i}"]`);
+  if(card){ card.querySelector(".act").innerHTML = action(i); card.classList.toggle("picked", !!cart[i]); }
+}
+function fly(from, icon){
+  if(calm || !from.animate || from.closest(".modal")) return;
+  const a = from.getBoundingClientRect(), el = document.createElement("div");
+  el.className = "drop"; el.textContent = icon;
+  el.style.left = a.left + "px"; el.style.top = a.top + "px";
+  document.body.appendChild(el);
+  el.animate([
+    {transform:"translate(0,0) scale(1)"},
+    {transform:`translate(${(innerWidth/2-a.left)/2}px,-80px) scale(1.4) rotate(20deg)`,offset:.4},
+    {transform:`translate(${innerWidth/2-a.left}px,${innerHeight-60-a.top}px) scale(.4)`,opacity:.4}
+  ],{duration:650,easing:"cubic-bezier(.4,0,.6,1)"}).onfinish = () => {
+    el.remove();
+    $("bar").classList.remove("bump"); void $("bar").offsetWidth; $("bar").classList.add("bump");
+  };
 }
 function update(){
   let count = 0, total = 0, rows = "";
@@ -182,19 +387,25 @@ function update(){
     total += items[i].p * cart[i];
     rows += `<div class="row"><div><b>${items[i].n}</b><br><small>Rs. ${items[i].p} each</small></div>${qtyBox(i)}</div>`;
   }
-  $("bar").style.display = count ? "flex" : "none";
+  $("bar").classList.toggle("show", count > 0);
   $("sum").textContent = `${count} Item${count>1?'s':''} • Rs. ${total}`;
   $("tot").textContent = `Rs. ${total}`;
   $("cList").innerHTML = rows;
   if(!count) closeCart();
 }
-function openCart(){ $("mod").style.display = "flex"; }
-function closeCart(){ $("mod").style.display = "none"; }
+function openCart(){ $("mod").classList.add("open"); document.body.style.overflow = "hidden"; $("switch").classList.add("tuck"); }
+function closeCart(){ $("mod").classList.remove("open"); document.body.style.overflow = ""; $("switch").classList.remove("tuck"); }
+addEventListener("keydown", e => { if(e.key === "Escape") closeCart(); });
 
+let timer;
+function toast(t){
+  $("toast").textContent = t; $("toast").classList.add("show");
+  clearTimeout(timer); timer = setTimeout(() => $("toast").classList.remove("show"), 2200);
+}
 function copyNum(){
   const num = "03499810201";
   const manual = () => prompt("Number copy karein:", num);
-  if(navigator.clipboard) navigator.clipboard.writeText(num).then(() => alert("Number copy ho gaya: 0349-9810201"), manual);
+  if(navigator.clipboard) navigator.clipboard.writeText(num).then(() => toast("✅ Number copy ho gaya: 0349-9810201"), manual);
   else manual();
 }
 function sendWA(){
@@ -209,7 +420,57 @@ function sendWA(){
   window.open("https://wa.me/923048326855?text=" + encodeURIComponent(m), "_blank");
 }
 
-tabs(); draw();
+/* ---- day / night ---- */
+function paintBar(){
+  document.querySelector('meta[name=theme-color]').content = document.documentElement.dataset.theme === "night" ? "#0a0820" : "#ffd9c7";
+}
+function toggleTheme(e){
+  const root = document.documentElement;
+  const next = root.dataset.theme === "night" ? "day" : "night";
+  const apply = () => {
+    root.dataset.theme = next; paintBar();
+    try{ localStorage.setItem("bic-theme", next); }catch(err){}
+  };
+  if(!document.startViewTransition || calm) return apply();
+  const r = $("switch").getBoundingClientRect();
+  const x = r.left + r.width/2, y = r.top + r.height/2;
+  const end = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+  document.startViewTransition(apply).ready.then(() => root.animate(
+    {clipPath:[`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`]},
+    {duration:700, easing:"ease-in-out", pseudoElement:"::view-transition-new(root)"}
+  )).catch(() => {});
+}
+
+/* ---- silky scroll effects ---- */
+const words = "Kulfi Faluda ✦ Zinger ✦ Pizza ✦ Karahi ✦ BBQ ✦ Shakes ✦ ";
+$("r1").textContent = words.repeat(5);
+$("r2").textContent = "Open 24 Hours ♥ Since 1945 ♥ Name of Taste ♥ ".repeat(5);
+$("stars").innerHTML = Array.from({length:55}, () =>
+  `<b style="left:${Math.random()*100}%;top:${Math.random()*80}%;animation-delay:${-Math.random()*3}s"></b>`).join("");
+
+let target = scrollY, smooth = scrollY, running = false;
+function frame(){
+  smooth += (target - smooth) * .09;
+  if(Math.abs(target - smooth) < .3) smooth = target;
+  const h = Math.min(smooth, innerHeight);
+  $("s1").style.transform = `translateY(${-h*.02}px)`;
+  $("s2").style.transform = `translateY(${-h*.07}px) translateX(${h*.025}px)`;
+  $("s3").style.transform = `translateY(${-h*.13}px) translateX(${-h*.03}px)`;
+  $("orb").style.transform = `translateY(${h*.3}px)`;
+  $("r1").style.transform = `translateX(${-(smooth*.35)%900}px)`;
+  $("r2").style.transform = `translateX(${-900+(smooth*.35)%900}px)`;
+  if(smooth !== target) requestAnimationFrame(frame); else running = false;
+}
+function onScroll(){
+  target = scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("progress").style.transform = `scaleX(${max > 0 ? scrollY/max : 0})`;
+  $("switch").classList.toggle("tuck", $("tools").getBoundingClientRect().top <= 1);
+  if(!running && !calm){ running = true; requestAnimationFrame(frame); }
+}
+addEventListener("scroll", onScroll, {passive:true});
+
+paintBar(); tabs(); draw(); onScroll();
 </script>
 </body>
 </html>
